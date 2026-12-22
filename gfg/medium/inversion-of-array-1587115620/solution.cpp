@@ -1,23 +1,3 @@
-class Solution {
-  public:
-    int inversions;
-    void merge(vector<int> &a, vector<int> &b, vector<int> &c){
-        int i = 0, j = 0, k = 0;
-        while(i < a.size() && j < b.size()){
-            if(a[i] > b[j]){
-                c[k] = b[j];
-                j++;
-                k++;
-                inversions += a.size() - i;
-            }else{
-                c[k] = a[i];
-                i++;
-                k++;
-            }
-        }
-        
-        while(i < a.size()){
-            c[k] = a[i];
             i++;
             k++;
         }
@@ -51,14 +31,9 @@ class Solution {
         
         mergeSort(a);
         mergeSort(b);
+        inversions_count += inversions(a,b);
         merge(a, b, arr);
     }
     
     int inversionCount(vector<int> &arr) {
         // code here
-        inversions = 0;
-        int n = arr.size(), j = 0;
-        mergeSort(arr);
-        return inversions;
-    }
-};
