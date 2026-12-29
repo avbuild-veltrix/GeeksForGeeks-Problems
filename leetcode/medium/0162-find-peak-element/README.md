@@ -43,48 +43,45 @@ Explanation: Your function can return either index number 1 where the peak eleme
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.4 MB (beats 97.34%)  
-**Submitted:** 2026-12-29T10:14:13.766Z  
+**Runtime:** 0 ms  
+**Memory:** 8 MB  
+**Submitted:** 2026-12-29T10:15:36.375Z  
 
 ```cpp
+i;
+//             }
+//             // Middle element
+//             if(i > 0 && i < n-1 && nums[i] > nums[i-1] && nums[i] > nums[i+1]){
+//                 return i;
+//             }
+//             // Last element
+//             if(i == n-1 && nums[i] > nums[i-1]){
+//                 return i;
+//             }
+//         }
+//         return -1;
+//     }
+// };
+
 class Solution {
 public:
     int findPeakElement(vector<int>& nums) {
-        int n = nums.size();
-        for(int i = 0; i < n; i++){
-            // First element
-            if(i == 0 && ( n == 1 || nums[i] > nums[i+1])){
-                return i;
-            }
-            // Middle element
-            if(i > 0 && i < n-1 && nums[i] > nums[i-1] && nums[i] > nums[i+1]){
-                return i;
-            }
-            // Last element
-            if(i == n-1 && nums[i] > nums[i-1]){
-                return i;
+        int idx;
+        if(nums.size() == 1){
+            return 1;
+        }
+        for(int i = 0; i < nums.size(); i++){
+            for(int j = i + 1; j < nums.size(); j++){
+                if(nums[i] < nums[j]){
+                    idx = j;
+                }else{
+                    idx = i;
+                }
             }
         }
-        return -1;
+        return idx;
     }
 };
-// class Solution {
-// public:
-//     int findPeakElement(vector<int>& nums) {
-//         int idx;
-//         for(int i = 0; i < nums.size(); i++){
-//             for(int j = i + 1; j < nums.size(); j++){
-//                 if(nums[i] < nums[j]){
-//                     idx = j;
-//                 }else{
-//                     idx = i;
-//                 }
-//             }
-//         }
-//         return idx;
-//     }
-// };
 ```
 
 ---
