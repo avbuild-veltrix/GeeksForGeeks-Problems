@@ -1,11 +1,4 @@
-i;
-//             }
-//             // Middle element
-//             if(i > 0 && i < n-1 && nums[i] > nums[i-1] && nums[i] > nums[i+1]){
-//                 return i;
-//             }
-//             // Last element
-//             if(i == n-1 && nums[i] > nums[i-1]){
+if(i == n-1 && nums[i] > nums[i-1]){
 //                 return i;
 //             }
 //         }
@@ -16,19 +9,18 @@ i;
 class Solution {
 public:
     int findPeakElement(vector<int>& nums) {
-        int idx;
-        if(nums.size() == 1){
-            return 1;
-        }
-        for(int i = 0; i < nums.size(); i++){
-            for(int j = i + 1; j < nums.size(); j++){
-                if(nums[i] < nums[j]){
-                    idx = j;
-                }else{
-                    idx = i;
-                }
+        int n = nums.size();
+
+        for(int i = 0; i < n; i++) {
+
+            bool left = (i == 0 || nums[i] > nums[i-1]);
+            bool right = (i == n-1 || nums[i] > nums[i+1]);
+
+            if(left && right) {
+                return i;
             }
         }
-        return idx;
+
+        return -1;
     }
 };
