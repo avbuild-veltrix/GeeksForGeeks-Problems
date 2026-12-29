@@ -6,12 +6,14 @@
 
 You are given a sorted array consisting of only integers where every element appears exactly twice, except for one element which appears exactly once.
 
-Return  *the single element that appears only once*.
+Return *the single element that appears only once*.
 
 Your solution must run in `O(log n)` time and `O(1)` space.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -32,93 +34,34 @@ Output: 10
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- 0 <= nums[i] <= 105
+- `1 <= nums.length <= 105`
+- `0 <= nums[i] <= 105`
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 26.2 MB (beats 71.61%)  
-**Submitted:** 2026-09-17T04:15:54.656Z  
+**Memory:** 26.4 MB (beats 9.45%)  
+**Submitted:** 2026-12-29T10:29:52.042Z  
 
 ```cpp
-// class Solution {
-// public:
-//     int singleNonDuplicate(vector<int>& array) {
-//         int n = array.size();
-//         int high = n-1;
-//         int low = 0;
-//         int mid;
-//         while(low < high){
-//             mid = low + (high - low)/2;
-//             if(mid%2 == 1){
-//                 mid--;
-//             }
-//             if(array[mid] == array[mid + 1]){
-//                 low = mid + 2;
-//             }else{
-//                 high = mid;
-//             }
-//         }
-//         int ans = array[low];
-//         return ans;
-//     }
-// };
-
-
-// class Solution {
-// public:
-//     int singleNonDuplicate(vector<int>& array) {
-//         int n = array.size();
-//         int high = n-1;
-//         int low = 0;
-//         int mid;
-//         while(low < high){
-//             mid = low + (high - low)/2;
-//             if(mid%2 == 1){
-//                 mid--;
-//             }
-//             if(array[mid] == array[mid + 1]){
-//                 low = mid + 2;
-//             }else{
-//                 high = mid - 1;
-//             }
-//         }
-//         int ans = array[low];
-//         return ans;
-//     }
-// };
-
-
-class Solution {
-public:
-    int singleNonDuplicate(vector<int>& array) {
-        int n = array.size();
-        int high = n-1;
-        int low = 0;
-        int mid;
-        while(low <= high){
-            int mid = low + (high - low)/2;
-            if ((mid == 0 || array[mid] != array[mid - 1]) &&
-                (mid == n - 1 || array[mid] != array[mid + 1])
-            ) {
-                return array[mid];
+n array[0];
+        }
+        for(int i = 0 ; i < n; i++){
+            //First Element
+            if(i == 0 && array[i] != array[i+1]){
+                return array[i];
             }
-            int f = mid, s = mid;
-            if(mid > 0 && array[mid] == array[mid-1]){
-                f = mid - 1;
-            }else{
-                s = mid+1;
+            // Middle element
+            if(i > 0 && i < n-1 && array[i] != array[i-1] && array[i] != array[i+1]){
+                return array[i];
             }
-            int leftLength = f - low;
-            if(leftLength % 2 == 1){
-                high = f - 1;
-            }else{
-                low = s + 1;
+            //Last Element
+            if(i == n-1 && array[i] != array[i - 1]){
+                return array[i];
             }
         }
-        return 0;
+        return 1;
     }
 };
 ```
