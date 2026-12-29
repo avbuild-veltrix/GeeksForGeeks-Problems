@@ -43,19 +43,12 @@ Explanation: Your function can return either index number 1 where the peak eleme
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8 MB  
-**Submitted:** 2026-12-29T10:15:36.375Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 12.7 MB (beats 18.21%)  
+**Submitted:** 2026-12-29T10:17:46.838Z  
 
 ```cpp
-i;
-//             }
-//             // Middle element
-//             if(i > 0 && i < n-1 && nums[i] > nums[i-1] && nums[i] > nums[i+1]){
-//                 return i;
-//             }
-//             // Last element
-//             if(i == n-1 && nums[i] > nums[i-1]){
+if(i == n-1 && nums[i] > nums[i-1]){
 //                 return i;
 //             }
 //         }
@@ -66,20 +59,19 @@ i;
 class Solution {
 public:
     int findPeakElement(vector<int>& nums) {
-        int idx;
-        if(nums.size() == 1){
-            return 1;
-        }
-        for(int i = 0; i < nums.size(); i++){
-            for(int j = i + 1; j < nums.size(); j++){
-                if(nums[i] < nums[j]){
-                    idx = j;
-                }else{
-                    idx = i;
-                }
+        int n = nums.size();
+
+        for(int i = 0; i < n; i++) {
+
+            bool left = (i == 0 || nums[i] > nums[i-1]);
+            bool right = (i == n-1 || nums[i] > nums[i+1]);
+
+            if(left && right) {
+                return i;
             }
         }
-        return idx;
+
+        return -1;
     }
 };
 ```
