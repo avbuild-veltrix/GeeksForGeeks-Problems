@@ -11,6 +11,8 @@ Write an efficient algorithm that searches for a value `target` in an `m x n` in
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -31,39 +33,56 @@ Output: false
 
  **Constraints:** 
 
-- m == matrix.length
-- n == matrix[i].length
-- 1 <= n, m <= 300
-- -109 <= matrix[i][j] <= 109
-- All the integers in each row are sorted in ascending order.
-- All the integers in each column are sorted in ascending order.
-- -109 <= target <= 109
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= n, m <= 300`
+- `-109 <= matrix[i][j] <= 109`
+- All the integers in each row are **sorted** in ascending order.
+- All the integers in each column are **sorted** in ascending order.
+- `-109 <= target <= 109`
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 43 ms (beats 88.64%)  
-**Memory:** 18.6 MB (beats 92.90%)  
-**Submitted:** 2026-08-30T06:50:35.657Z  
+**Runtime:** 673 ms (beats 5.01%)  
+**Memory:** 18.7 MB (beats 53.02%)  
+**Submitted:** 2026-12-30T05:41:44.206Z  
 
 ```cpp
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int r = 0;
-        int c = matrix[0].size()-1;
-        while(r < matrix.size() && c >= 0){
-            if(matrix[r][c] > target){
-                c = c - 1;
-            }else if(matrix[r][c] < target){
-                r = r + 1;
-            }else{
-                return true;
+        int m = matrix[0].size();
+        int n = matrix.size();
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < m; j++){
+                if(matrix[i][j] == target){
+                    return true;
+                }
             }
         }
         return false;
     }
 };
+
+
+// class Solution {
+// public:
+//     bool searchMatrix(vector<vector<int>>& matrix, int target) {
+//         int r = 0;
+//         int c = matrix[0].size()-1;
+//         while(r < matrix.size() && c >= 0){
+//             if(matrix[r][c] > target){
+//                 c = c - 1;
+//             }else if(matrix[r][c] < target){
+//                 r = r + 1;
+//             }else{
+//                 return true;
+//             }
+//         }
+//         return false;
+//     }
+// };
 ```
 
 ---
