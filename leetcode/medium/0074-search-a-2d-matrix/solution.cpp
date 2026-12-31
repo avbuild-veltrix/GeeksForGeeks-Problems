@@ -1,20 +1,18 @@
-class Solution {
-public:
-
-    bool searchMatrix(vector<vector<int>>& mat, int target) {
+rix(vector<vector<int>>& mat, int target) {
+        int row = mat.size();
+        int column = mat[0].size();
         int low = 0;
-        int m = mat.size();
-        int n = mat[0].size();
-        int high = m * n - 1;
+        int high = row * column - 1;
+
         while(low <= high){
-            int mid = low + (high - low)/2;
+            int mid = low + (high - low) / 2;
 
-            int row = mid / n;
-            int column = mid % n;
+            int r = mid / column;
+            int c = mid % column; 
 
-            if(mat[row][column] == target){
+            if(mat[r][c] == target){
                 return true;
-            }else if(mat[row][column] < target){
+            }else if(mat[r][c] < target){
                 low = mid + 1;
             }else{
                 high = mid - 1;
@@ -23,24 +21,3 @@ public:
         return false;
     }
 };
-
-
-// class Solution {
-// public:
-//     bool searchMatrix(vector<vector<int>>& mat, int x) {
-//         int r = 0;
-//         int c = mat[0].size()-1;
-//         bool found = false;
-//         while(r < mat.size() && c >= 0){
-//             if(mat[r][c] > x){
-//                 c--;
-//             }else if(mat[r][c] < x){
-//                 r++;
-//             }else{
-//                 found = true;
-//                 return found;
-//             }
-//         }
-//         return found;
-//     }
-// };
