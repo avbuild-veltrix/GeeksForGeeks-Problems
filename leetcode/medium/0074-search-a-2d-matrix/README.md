@@ -46,21 +46,34 @@ Output: false
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.1 MB (beats 95.61%)  
-**Submitted:** 2026-12-31T17:54:55.012Z  
+**Memory:** 12.9 MB (beats 99.30%)  
+**Submitted:** 2026-12-31T17:58:41.133Z  
 
 ```cpp
-rix(vector<vector<int>>& mat, int target) {
+i < mat.size(); i++){
+//             for(int j = 0; j < mat[0].size(); j++){
+//                 if(mat[i][j] == x){
+//                     return true;
+//                 }
+//             }
+//         }
+//         return false;
+//     }
+// };
+
+class Solution {
+public:
+    bool searchMatrix(vector<vector<int>>& mat, int target) {
         int row = mat.size();
         int column = mat[0].size();
         int low = 0;
         int high = row * column - 1;
 
         while(low <= high){
-            int mid = low + (high - low) / 2;
+            int mid = low + (high - low)/2;
 
             int r = mid / column;
-            int c = mid % column; 
+            int c = mid % column;
 
             if(mat[r][c] == target){
                 return true;
@@ -73,6 +86,12 @@ rix(vector<vector<int>>& mat, int target) {
         return false;
     }
 };
+
+// class Solution {
+// public:
+//     bool searchMatrix(vector<vector<int>>& mat, int target) {
+//         int row = mat.size();
+//         int column = mat
 ```
 
 ---
