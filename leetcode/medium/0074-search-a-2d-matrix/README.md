@@ -9,12 +9,14 @@ You are given an `m x n` integer matrix `matrix` with the following two properti
 - Each row is sorted in non-decreasing order.
 - The first integer of each row is greater than the last integer of the previous row.
 
-Given an integer `target`, return `true`  *if*  `target`  *is in*  `matrix`  *or*  `false`  *otherwise*.
+Given an integer `target`, return `true` *if* `target` *is in* `matrix` *or* `false` *otherwise*.
 
 You must write a solution in `O(log(m * n))` time complexity.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -35,36 +37,34 @@ Output: false
 
  **Constraints:** 
 
-- m == matrix.length
-- n == matrix[i].length
-- 1 <= m, n <= 100
-- -104 <= matrix[i][j], target <= 104
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= m, n <= 100`
+- `-104 <= matrix[i][j], target <= 104`
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.3 MB (beats 77.88%)  
-**Submitted:** 2026-10-02T03:50:20.395Z  
+**Memory:** 13.1 MB (beats 95.61%)  
+**Submitted:** 2026-12-31T17:54:55.012Z  
 
 ```cpp
-class Solution {
-public:
-
-    bool searchMatrix(vector<vector<int>>& mat, int target) {
+rix(vector<vector<int>>& mat, int target) {
+        int row = mat.size();
+        int column = mat[0].size();
         int low = 0;
-        int m = mat.size();
-        int n = mat[0].size();
-        int high = m * n - 1;
+        int high = row * column - 1;
+
         while(low <= high){
-            int mid = low + (high - low)/2;
+            int mid = low + (high - low) / 2;
 
-            int row = mid / n;
-            int column = mid % n;
+            int r = mid / column;
+            int c = mid % column; 
 
-            if(mat[row][column] == target){
+            if(mat[r][c] == target){
                 return true;
-            }else if(mat[row][column] < target){
+            }else if(mat[r][c] < target){
                 low = mid + 1;
             }else{
                 high = mid - 1;
@@ -73,27 +73,6 @@ public:
         return false;
     }
 };
-
-
-// class Solution {
-// public:
-//     bool searchMatrix(vector<vector<int>>& mat, int x) {
-//         int r = 0;
-//         int c = mat[0].size()-1;
-//         bool found = false;
-//         while(r < mat.size() && c >= 0){
-//             if(mat[r][c] > x){
-//                 c--;
-//             }else if(mat[r][c] < x){
-//                 r++;
-//             }else{
-//                 found = true;
-//                 return found;
-//             }
-//         }
-//         return found;
-//     }
-// };
 ```
 
 ---
